@@ -9,7 +9,7 @@
 // 2. Initialize navigation behavior
 // 3. Apply active navigation highlighting
 // 4. Initialize theme toggle
-// 5. Load Google Analytics (centralized)
+// 5. Use the shared Google Analytics configuration
 // 6. Track PDF downloads
 // 7. Track specification section reading
 // 8. Track concept progression automatically
@@ -66,7 +66,6 @@ headerContainer.innerHTML = data;
 
 requestAnimationFrame(() => {
 
-initializeAnalytics();
 initializeNavigation();
 applyActiveNavigation();
 initializeThemeToggle();
@@ -227,29 +226,7 @@ localStorage.setItem("aaf-theme", newTheme);
 // Google Analytics Loader
 // ======================================================
 
-function initializeAnalytics() {
-
-if (window.gtag) return;
-
-const script = document.createElement("script");
-
-script.async = true;
-script.src =
-"https://www.googletagmanager.com/gtag/js?id=G-B7RTGWC99E";
-
-document.head.appendChild(script);
-
-window.dataLayer = window.dataLayer || [];
-
-window.gtag = function () {
-dataLayer.push(arguments);
-};
-
-gtag("js", new Date());
-
-gtag("config", "G-B7RTGWC99E");
-
-}
+// GA4 now initializes from the shared Foundation usage script.
 
 
 
