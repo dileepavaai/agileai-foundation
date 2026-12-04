@@ -1,162 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Official Publications — Agile AI Foundation</title>
-
-<style>
-
-/* ==============================
-   BASE LAYOUT
-   ============================== */
-
-body {
-  margin: 0;
-  background: #ffffff;
-  color: #111111;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  line-height: 1.6;
-}
-
-.container {
-  max-width: 900px;
-  margin: 80px auto;
-  padding: 0 24px;
-}
-
-h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
-
-h2 {
-  font-size: 20px;
-  margin-top: 40px;
-  margin-bottom: 8px;
-}
-
-p {
-  margin: 8px 0;
-}
-
-.document {
-  border-top: 1px solid #e5e5e5;
-  padding-top: 24px;
-  margin-top: 24px;
-}
-
-.meta {
-  font-size: 14px;
-  color: #555555;
-  margin-bottom: 12px;
-}
-
-.download-btn {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 10px 16px;
-  border: 1px solid #111111;
-  text-decoration: none;
-  color: #111111;
-  font-size: 14px;
-  transition: all 0.2s ease;
-}
-
-.download-btn:hover {
-  background: #111111;
-  color: #ffffff;
-}
-
-.footer-note {
-  margin-top: 60px;
-  font-size: 13px;
-  color: #666666;
-  border-top: 1px solid #e5e5e5;
-  padding-top: 20px;
-}
-
-</style>
-
-<script defer src="/shared/foundation-usage.v1.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Official Publications — Agile AI Foundation</title>
+  <link rel="canonical" href="https://agileai.foundation/publications/">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/refinement.css">
+  <style>
+    .publication-meta {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: .25rem 1rem;
+      font-size: .95rem;
+    }
+    .publication-meta dt { color: var(--color-text-secondary); }
+    .publication-meta dd { margin: 0; }
+    #foundation-updates-invitation { margin-top: 2rem; }
+  </style>
+  <script defer src="/shared/foundation-usage.v1.js"></script>
 </head>
+<body data-section="publications">
+  <div id="site-header" role="banner"></div>
 
-<body>
-
-<div class="container">
-
-  <h1>Official Publications</h1>
-
-  <p>
-    The following documents constitute the current canonical publications
-    issued by the Agile AI Foundation.
-  </p>
-
-  <p>
-    Structural authority resides exclusively within the officially versioned releases listed below.
-    Archived editions are preserved internally and are not part of the active canonical layer.
-  </p>
-
-  <!-- Functional Elements -->
-
-  <div class="document">
-    <h2>Agile AI Functional Elements v1.1</h2>
-
-    <div class="meta">
-      Document Type: Constitutional Framework<br/>
-      Version: v1.1<br/>
-      Issued: February 2026<br/>
-      Status: Canonical Structural Definition
-    </div>
+  <main class="container">
+    <nav class="authority-breadcrumb no-print" aria-label="Breadcrumb">
+      <a href="/">Agile AI Foundation</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Publications</span>
+    </nav>
+    <h1 class="header-title">Official Publications</h1>
 
     <p>
-      Defines the six co-foundational Functional Elements required
-      for adaptive, responsible, and outcome-aligned AI systems.
+      The following documents constitute the current canonical publications
+      issued by the Agile AI Foundation.
     </p>
-
-    <a class="download-btn"
-       href="Agile%20AI%20Functional%20Elements%20v1.1.pdf"
-       download>
-       Download PDF
-    </a>
-  </div>
-
-  <!-- Guide -->
-
-  <div class="document">
-    <h2>Agile AI Guide v1.1</h2>
-
-    <div class="meta">
-      Document Type: Constitutional Interpretive Companion<br/>
-      Version: v1.1<br/>
-      Issued: February 2026<br/>
-      Status: Interpretive Reference
-    </div>
 
     <p>
-      Clarifies structural interpretation, systemic logic,
-      and boundary conditions associated with Functional Elements v1.1.
+      Structural authority resides exclusively within the officially versioned releases listed below.
+      Archived editions are preserved internally and are not part of the active canonical layer.
     </p>
 
-    <a class="download-btn"
-       href="Agile%20AI%20Guide%20v1.1.pdf"
-       download>
-       Download PDF
-    </a>
-  </div>
+    <article aria-labelledby="functional-elements-title">
+      <h2 id="functional-elements-title">Agile AI Functional Elements v1.1</h2>
+      <dl class="publication-meta">
+        <dt>Document type</dt><dd>Constitutional Framework</dd>
+        <dt>Version</dt><dd>v1.1</dd>
+        <dt>Issued</dt><dd>February 2026</dd>
+        <dt>Status</dt><dd>Canonical Structural Definition</dd>
+      </dl>
+      <p>Defines the six co-foundational Functional Elements required
+        for adaptive, responsible, and outcome-aligned AI systems.</p>
+      <a class="download-button" href="Agile%20AI%20Functional%20Elements%20v1.1.pdf"
+         download aria-label="Download PDF of Agile AI Functional Elements v1.1">Download PDF</a>
+    </article>
+
+    <article aria-labelledby="guide-title">
+      <h2 id="guide-title">Agile AI Guide v1.1</h2>
+      <dl class="publication-meta">
+        <dt>Document type</dt><dd>Constitutional Interpretive Companion</dd>
+        <dt>Version</dt><dd>v1.1</dd>
+        <dt>Issued</dt><dd>February 2026</dd>
+        <dt>Status</dt><dd>Interpretive Reference</dd>
+      </dl>
+      <p>Clarifies structural interpretation, systemic logic,
+        and boundary conditions associated with Functional Elements v1.1.</p>
+      <a class="download-button" href="Agile%20AI%20Guide%20v1.1.pdf"
+         download aria-label="Download PDF of Agile AI Guide v1.1">Download PDF</a>
+    </article>
 
 <aside id="foundation-updates-invitation" aria-label="Foundation publication updates">
   <p>When the Foundation publishes or revises a GenAI practice or an Agile AI standard, you can <a href="/updates/">get a free update</a>.</p>
 </aside>
 
-  <div class="footer-note">
-    Agile AI Foundation defines structured academic frameworks, capability standards,
-    and professional recognition models for the Agile AI domain.
-    It operates as an independent academic and professional body and is not positioned as a commercial training provider.
-  </div>
+    <p class="authority-micro">
+      Agile AI Foundation defines structured academic frameworks, capability standards,
+      and professional recognition models for the Agile AI domain.
+      It operates as an independent academic and professional body and is not positioned as a commercial training provider.
+    </p>
+  </main>
 
-</div>
-
+  <div id="site-footer" role="contentinfo"></div>
+  <script src="/shared/header.js"></script>
+  <script src="/shared/footer.js"></script>
 </body>
 </html>

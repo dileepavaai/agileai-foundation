@@ -42,6 +42,8 @@ if (!window.__AAF_HEADER_INITIALIZED__) {
 
 window.__AAF_HEADER_INITIALIZED__ = true;
 
+const themeReady = window.setAgileAITheme ? Promise.resolve(true) :
+  import("/theme.js").then(() => true, () => Boolean(window.setAgileAITheme));
 
 // ======================================================
 // Header Loader
@@ -89,80 +91,38 @@ console.error("Header load failed:", error);
 // ======================================================
 
 function initializeNavigation() {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".site-nav");
+  if (!toggle || !nav) return;
 
-const toggle = document.querySelector(".nav-toggle");
-const nav = document.querySelector(".site-nav");
+  function setMenuOpen(open) {
+    nav.classList.toggle("open", open);
+    toggle.classList.toggle("active", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
+  }
 
-if (!toggle || !nav) return;
+  toggle.addEventListener("click", () => {
+    const open = !nav.classList.contains("open");
+    setMenuOpen(open);
+    if (open) nav.querySelector("a")?.focus();
+  });
 
-/* ------------------------------------------------------
-   Toggle navigation
------------------------------------------------------- */
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
 
-toggle.addEventListener("click", function () {
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
 
-const isOpen = nav.classList.toggle("open");
-
-toggle.classList.toggle("active");
-
-toggle.setAttribute("aria-expanded", isOpen);
-
-/* Lock background scroll (premium UX) */
-
-document.body.classList.toggle("menu-open", isOpen);
-
-/* Accessibility */
-
-if (isOpen) {
-nav.querySelector("a")?.focus();
+  window.matchMedia("(max-width: 960px)").addEventListener("change", event => {
+    if (!event.matches) setMenuOpen(false);
+  });
 }
-
-});
-
-
-/* ------------------------------------------------------
-   Close menu when link clicked
------------------------------------------------------- */
-
-nav.querySelectorAll("a").forEach(link => {
-
-link.addEventListener("click", () => {
-
-nav.classList.remove("open");
-toggle.classList.remove("active");
-toggle.setAttribute("aria-expanded", false);
-
-document.body.classList.remove("menu-open");
-
-});
-
-});
-
-
-/* ------------------------------------------------------
-   ESC key closes menu
-   (WCAG accessibility improvement)
------------------------------------------------------- */
-
-document.addEventListener("keydown", function (event) {
-
-if (event.key === "Escape") {
-
-nav.classList.remove("open");
-toggle.classList.remove("active");
-toggle.setAttribute("aria-expanded", false);
-
-document.body.classList.remove("menu-open");
-
-toggle.focus();
-
-}
-
-});
-
-}
-
-
 
 // ======================================================
 // Active Navigation Highlight
@@ -176,6 +136,10 @@ if (!section) {
 section = document.body.getAttribute("data-page");
 }
 
+if (!section && document.body.classList.contains("updates-page")) {
+section = "publications";
+}
+
 if (!section) return;
 
 const activeLink = document.querySelector(`[data-nav="${section}"]`);
@@ -183,6 +147,8 @@ const activeLink = document.querySelector(`[data-nav="${section}"]`);
 if (!activeLink) return;
 
 activeLink.classList.add("nav-active");
+const currentPath = window.location.pathname.replace(/\/index\.html$/, "/");
+activeLink.setAttribute("aria-current", currentPath === activeLink.pathname ? "page" : "location");
 
 }
 
@@ -193,31 +159,24 @@ activeLink.classList.add("nav-active");
 // ======================================================
 
 function initializeThemeToggle() {
+  const toggle = document.getElementById("theme-toggle");
+  if (!toggle) return;
 
-const toggle = document.getElementById("theme-toggle");
-
-if (!toggle) return;
-
-const storedTheme = localStorage.getItem("aaf-theme");
-
-if (storedTheme) {
-document.documentElement.setAttribute("data-theme", storedTheme);
-}
-
-toggle.addEventListener("click", function () {
-
-const currentTheme =
-document.documentElement.getAttribute("data-theme");
-
-const newTheme =
-currentTheme === "dark" ? "light" : "dark";
-
-document.documentElement.setAttribute("data-theme", newTheme);
-
-localStorage.setItem("aaf-theme", newTheme);
-
-});
-
+  const root = document.documentElement;
+  function updateLabel() {
+    const current = root.getAttribute("data-theme") || (window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light");
+    const label = current === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+  }
+  new MutationObserver(updateLabel).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  updateLabel();
+  themeReady.then(loaded => { toggle.disabled = !loaded; });
+  toggle.addEventListener("click", async () => {
+    if (await themeReady) {
+      window.setAgileAITheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    }
+  });
 }
 
 
