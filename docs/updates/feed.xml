@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://agileai.foundation/updates/feed.xml</id>
+  <title>Agile AI Foundation publication updates</title>
+  <link rel="self" type="application/atom+xml" href="https://agileai.foundation/updates/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://agileai.foundation/updates/"/>
+  <author><name>Agile AI Foundation</name></author>
+  <updated>2026-03-06T02:32:08Z</updated>
+  <entry>
+    <id>https://agileai.foundation/updates/entries/functional-elements-v1-1-canonical-release</id>
+    <title>Agile AI Functional Elements v1.1 — Canonical Release</title>
+    <updated>2026-03-06T02:32:08Z</updated>
+    <link rel="alternate" href="https://agileai.foundation/standards/v1.1/"/>
+    <summary>The Foundation published its canonical v1.1 release on GitHub. The standards registry identifies the six functional elements and their reference AAF-FAE-1.1-2026.</summary>
+  </entry>
+  <entry>
+    <id>https://agileai.foundation/updates/entries/guide-v1-1-print-edition</id>
+    <title>Agile AI Guide v1.1 — Print Edition</title>
+    <updated>2026-02-28T00:00:00Z</updated>
+    <link rel="alternate" href="https://agileai.foundation/guide/release-v1.1.html"/>
+    <summary>The Foundation issued the v1.1 print edition of the guide as the interpretive companion to Agile AI Functional Elements v1.1.</summary>
+  </entry>
+</feed>
