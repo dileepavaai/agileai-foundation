@@ -19,6 +19,20 @@
   }
   if (document.querySelector('meta[http-equiv="refresh" i]')) return;
 
+  // Foundation published document routes come from the rendered Jekyll page, independently of its referrer.
+  const documents = document.currentScript?.getAttribute('data-foundation-documents');
+  if (documents) {
+    for (const route of documents.split('|')) {
+      if (!route.startsWith('/') || route.startsWith('//') || route.length > 350) continue;
+      let decoded;
+      try { decoded = decodeURIComponent(route); } catch { continue; }
+      if (!/^[\p{L}\p{M}\p{N}_./~ +-]+$/u.test(decoded) || /(?:^|\/)(?:\.{1,2}|internal|private|templates|shared)(?:\/|$)/i.test(decoded)) continue;
+      const leaf = decoded.split('/').pop();
+      if (leaf.includes('.') && !/\.html?$/i.test(leaf)) continue;
+      pagePaths.add(new URL(route, origin).pathname.replace(/\/index\.html$/, '/'));
+    }
+  }
+
   function pagePath(pathname) {
     const path = pathname.replace(/\/index\.html$/, '/');
     if (pagePaths.has(path)) return path;

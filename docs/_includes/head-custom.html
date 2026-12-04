@@ -1,0 +1,29 @@
+{% comment %}LAAU Foundation published document activity — begin{% endcomment %}
+{%- assign aaf_types = 'md,markdown,mkdown,mkdn,mkd,mdown,html,htm' | split: ',' -%}
+{%- assign aaf_pages = site.pages -%}
+{%- if site.posts and site.posts.size > 0 -%}{%- assign aaf_pages = aaf_pages | concat: site.posts -%}{%- endif -%}
+{%- capture aaf_documents -%}|
+{%- for item in aaf_pages -%}
+  {%- assign aaf_type = item.path | split: '.' | last | downcase -%}
+  {%- assign aaf_segments = item.url | append: '/' | append: item.path | downcase | split: '/' -%}
+  {%- assign aaf_leaf = item.url | split: '/' | last -%}
+  {%- assign aaf_suffix = aaf_leaf | split: '.' | last | downcase -%}
+  {%- assign aaf_last = item.url | slice: -1, 1 -%}
+  {%- assign aaf_clean_url = false -%}
+  {%- unless aaf_leaf contains '.' -%}{%- assign aaf_clean_url = true -%}{%- endunless -%}
+  {%- if aaf_types contains aaf_type -%}
+    {%- if aaf_last == '/' or aaf_suffix == 'html' or aaf_suffix == 'htm' or aaf_clean_url -%}
+      {%- unless item.published == false or item.redirect_to or aaf_segments contains 'templates' or aaf_segments contains 'shared' or aaf_segments contains 'internal' or aaf_segments contains 'private' or item.url == '/404.html' or item.url contains '|' -%}
+        {{- item.url -}}|
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign aaf_current = page.url | prepend: '|' | append: '|' -%}
+{%- if aaf_documents contains aaf_current -%}
+  {%- unless page.content contains '<script defer src="/shared/foundation-usage.v1.js' or page.content contains '<script src="/shared/foundation-usage.v1.js' -%}
+<script defer src="/shared/foundation-usage.v1.js?v=published-documents-1" data-foundation-documents="{{ aaf_documents | escape }}"></script>
+  {%- endunless -%}
+{%- endif -%}
+{% comment %}LAAU Foundation published document activity — end{% endcomment %}
