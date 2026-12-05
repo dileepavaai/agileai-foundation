@@ -73,6 +73,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  // Fixed destination events let the realtime report distinguish the two portal links.
+  if (publishedPath === '/' && page.searchParams.get('utm_source') === 'laau_portal' &&
+      page.searchParams.get('utm_medium') === 'referral') {
+    const campaign = page.searchParams.get('utm_campaign');
+    if (campaign === 'foundation_dashboard') {
+      window.gtag('event', 'foundation_dashboard_view', {send_to: measurementId});
+    } else if (campaign === 'foundation_learning_resources') {
+      window.gtag('event', 'foundation_resources_view', {send_to: measurementId});
+    }
+  }
   const script = document.createElement('script');
   script.async = true;
   script.referrerPolicy = 'origin';
