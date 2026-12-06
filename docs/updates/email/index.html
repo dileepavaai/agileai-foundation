@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="/refinement.css">
   <link rel="stylesheet" href="/updates/updates.v1.css">
   <meta name="robots" content="noindex,follow">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action https://script.google.com https://script.googleusercontent.com">
+  <script defer src="/updates/email/subscription.js"></script>
 </head>
 <body class="updates-page">
   <div id="site-header"></div>
@@ -19,10 +20,25 @@
     <div class="updates-content">
       <p class="identity-line">Agile AI Foundation</p>
       <h1>Email publication updates</h1>
-      <p>To receive free publication updates, send a blank email from the address where you want them delivered. Follow the confirmation instructions in the reply from Google Groups.</p>
-      <p><a rel="noreferrer" href="mailto:updates+subscribe@agileai.foundation">Start subscription email</a></p>
-      <p>If your email app does not open, send a blank message to <code>updates+subscribe@agileai.foundation</code>.</p>
-      <p>To stop updates, send a message from your subscribed address using the <a rel="noreferrer" href="mailto:updates+unsubscribe@agileai.foundation">unsubscribe address</a>.</p>
+      <div id="email-fallback">
+        <p>To receive free publication updates, send a blank email from the address where you want them delivered. Follow the confirmation instructions in the reply from Google Groups.</p>
+        <p><a rel="noreferrer" href="mailto:updates+subscribe@agileai.foundation">Start subscription email</a></p>
+        <p>If your email app does not open, send a blank message to <code>updates+subscribe@agileai.foundation</code>.</p>
+        <p>To stop updates, send a message from your subscribed address using the <a rel="noreferrer" href="mailto:updates+unsubscribe@agileai.foundation">unsubscribe address</a>.</p>
+      </div>
+      <form id="email-request" class="subscription-form" method="post" hidden>
+        <p>Get an email when the Foundation publishes or revises an Agile AI standard, framework, or practice guide. Choose an option, then confirm it from your inbox.</p>
+        <input type="hidden" name="kind" value="request">
+        <fieldset>
+          <legend>Publication emails</legend>
+          <label><input type="radio" name="action" value="subscribe" checked> Subscribe</label>
+          <label><input type="radio" name="action" value="unsubscribe"> Unsubscribe</label>
+        </fieldset>
+        <label class="email-label" for="subscriber-email">Email address</label>
+        <input type="email" id="subscriber-email" name="email" autocomplete="email" maxlength="254" required>
+        <label class="email-trap" aria-hidden="true">Leave this field empty <input type="text" name="website" autocomplete="off" tabindex="-1"></label>
+        <button type="submit">Email me a confirmation link</button>
+      </form>
       <p><a href="/updates/">All publication update options</a></p>
     </div>
   </main>
@@ -31,4 +47,4 @@
   <script src="/shared/footer.js"></script>
 </body>
 </html>
-<!-- Foundation publication updates v1 13d456eeb084ba101ec464db13f8cd02a93cb3ac189268c654e1464ba8bcb4e3 -->
+<!-- Foundation publication updates v1 670ce96691193f75c1c7d3518798b824a5d460cc15f184fecc936fa6a4e8cf7d -->
