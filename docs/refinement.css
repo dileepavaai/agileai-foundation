@@ -133,6 +133,7 @@ padding-top:0;
    ========================================================= */
 
 .site-title{
+min-width:0;
 font-size:1rem;
 letter-spacing:.08em;
 text-transform:uppercase;
@@ -143,6 +144,24 @@ color:var(--color-text-primary);
 
 .site-title:hover{
 opacity:.85;
+}
+
+.foundation-wordmark{
+display:block;
+width:clamp(11rem, 19vw, 14rem);
+max-width:100%;
+height:auto;
+}
+
+/* Lift navy to a light blue and retain the warm gold hue on dark headers. */
+:root[data-theme="dark"] .foundation-wordmark{
+filter:invert(1) hue-rotate(180deg);
+}
+
+@media(prefers-color-scheme:dark){
+:root:not([data-theme]) .foundation-wordmark{
+filter:invert(1) hue-rotate(180deg);
+}
 }
 
 
@@ -260,6 +279,10 @@ transform:translate(-50%,0) rotate(-45deg);
    ========================================================= */
 
 @media(max-width:960px){
+
+.foundation-wordmark{
+width:clamp(10rem, 54vw, 13.5rem);
+}
 
 main{
 padding-top:60px;
