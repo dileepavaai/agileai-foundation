@@ -9,8 +9,30 @@ const FDN_RECORD_ = 'foundation.proof.';
 const FDN_KEY_ = 'foundation.mailbox-key';
 const FDN_USAGE_ = 'foundation.request-budget';
 
-// Run once from the Apps Script editor as the deploying Workspace administrator.
-// The trailing underscore keeps setup and cleanup private to the project.
+// Editor commands must never delegate privileged operations to a web-app visitor.
+function foundationRequireOperator_(args) {
+  const actor = Session.getActiveUser().getEmail();
+  const deployer = Session.getEffectiveUser().getEmail();
+  if (args.length !== 0 || !actor || !deployer || actor !== deployer) {
+    throw new Error('Run this command from the deploying Workspace account without arguments.');
+  }
+}
+
+function foundationPublicationSetup() {
+  foundationRequireOperator_(arguments);
+  return foundationPublicationSetup_();
+}
+
+function testFoundationPublication() {
+  foundationRequireOperator_(arguments);
+  return testFoundationPublication_();
+}
+
+function publishSelectedFoundationEntry() {
+  foundationRequireOperator_(arguments);
+  return publishSelectedFoundationEntry_();
+}
+
 function foundationPublicationSetup_() {
   foundationMailPreflight_();
   AdminDirectory.Members.list(FDN_GROUP_, {maxResults: 1, fields: 'kind'});

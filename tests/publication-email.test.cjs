@@ -186,3 +186,27 @@ test('a failed proof can be retried without waiting a full request cooldown', ()
   s.advance(2); s.sendError=false; s.request('subscribe'); s.confirm(s.token());
   assert.equal(s.members.has(reader),true);
 });
+
+test('editor commands accept only the authenticated deployer without arguments', () => {
+  let active = '';
+  let effective = 'publisher@agileai.foundation';
+  const ctx = vm.createContext({Session: {
+    getActiveUser: () => ({getEmail: () => active}),
+    getEffectiveUser: () => ({getEmail: () => effective})
+  }});
+  vm.runInContext(readFileSync(join(dir, 'Code.gs'), 'utf8'), ctx);
+  const calls = [];
+  const names = ['foundationPublicationSetup', 'testFoundationPublication', 'publishSelectedFoundationEntry'];
+  for (const name of names) ctx[name + '_'] = () => calls.push(name);
+  for (const name of names) {
+    for (active of ['', 'reader@example.org']) assert.throws(() => ctx[name](), /deploying Workspace account/);
+    active = effective;
+    assert.throws(() => ctx[name](undefined), /without arguments/);
+    assert.throws(() => ctx[name]({}), /without arguments/);
+    ctx[name]();
+  }
+  effective = '';
+  active = '';
+  assert.throws(() => ctx.foundationPublicationSetup(), /deploying Workspace account/);
+  assert.deepEqual(calls, names);
+});
