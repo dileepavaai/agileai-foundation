@@ -278,7 +278,7 @@ transform:translate(-50%,0) rotate(-45deg);
    Full viewport navigation panel
    ========================================================= */
 
-@media(max-width:960px){
+@media(max-width:1152px){
 
 .foundation-wordmark{
 width:clamp(10rem, 54vw, 13.5rem);

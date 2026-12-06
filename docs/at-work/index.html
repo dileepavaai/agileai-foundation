@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agile AI at Work — Agile AI Foundation</title>
+  <meta name="description" content="Three Agile AI practices to try with your team: clarify a feature request, challenge a delivery forecast, and pilot AI-assisted support triage.">
+  <link rel="canonical" href="https://agileai.foundation/at-work/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/refinement.css">
+  <link rel="alternate" type="application/atom+xml" title="Foundation publication updates" href="/updates/feed.xml">
+  <style>
+    .practice-guide { max-width: 48rem; }
+    .practice-guide section[id] { scroll-margin-top: 6rem; }
+    .practice-guide li + li { margin-top: .45rem; }
+    .practice-guide .example {
+      margin: 1.25rem 0;
+      border-inline-start: 2px solid var(--color-border-subtle);
+      padding-inline-start: 1rem;
+    }
+  </style>
+  <script defer src="/shared/foundation-usage.v1.js"></script>
+</head>
+<body data-section="at-work">
+  <div id="site-header"></div>
+  <main class="container practice-guide">
+    <h1>Agile AI at Work</h1>
+    <p>Bring one decision from your team’s week. These free practices show where AI can help, who makes the call, and what evidence to bring back to the next review.</p>
+    <nav aria-label="Choose a practice">
+      <ul>
+        <li><a href="#feature-requests">Clarify a feature request</a></li>
+        <li><a href="#delivery-forecasts">Challenge a delivery forecast</a></li>
+        <li><a href="#support-triage">Pilot AI-assisted support triage</a></li>
+      </ul>
+    </nav>
+
+    <section id="feature-requests" aria-labelledby="feature-heading">
+      <h2 id="feature-heading">Clarify a feature request</h2>
+      <p class="example">A customer asks for an export button by Friday. The developer who could build it is fixing failed payments.</p>
+      <ol>
+        <li>Before backlog refinement, ask an AI assistant for two reasons someone might need the export. Treat its suggestions as questions for the customer.</li>
+        <li>Ask the customer, “What will you do with the export on Friday?” Three figures for a board meeting could be supplied once. Two hours spent matching payments every Friday calls for a closer look at reconciliation.</li>
+        <li>The product owner records the customer’s answer, the smallest next step, and when to check back. At that check-in, ask whether the customer could finish the job.</li>
+      </ol>
+      <p><strong>Take into refinement</strong> — “They need ___ by ___ so they can ___. We’ll try ___ and check with ___.”</p>
+    </section>
+
+    <section id="delivery-forecasts" aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading">Challenge a delivery forecast</h2>
+      <p class="example">A forecasting tool predicts that a team will finish eight items next sprint. Two of those items depend on the same reviewer, who will be away.</p>
+      <ol>
+        <li>Compare the forecast with the work finished in recent sprints. Check whether unusually small items or extra capacity helped produce the higher totals.</li>
+        <li>Ask the team which items can finish without the reviewer. The delivery lead records a range and the assumption behind it. For example, “We expect five to seven items if a second reviewer is available by Tuesday.”</li>
+        <li>At the retrospective, compare the actual count with the range. Record which assumption held and what to change in the next forecast.</li>
+      </ol>
+      <p><strong>Take into planning</strong> — A forecast range, the dependency most likely to change it, and a date to revisit the plan.</p>
+    </section>
+
+    <section id="support-triage" aria-labelledby="triage-heading">
+      <h2 id="triage-heading">Pilot AI-assisted support triage</h2>
+      <p class="example">A support team wants a classifier to flag urgent tickets. How often would a customer with a payment failure end up in the routine queue?</p>
+      <ol>
+        <li>Choose 20 past tickets, including urgent and routine cases. Remove customer identifiers. Have a support lead label each ticket before looking at the classifier’s suggestions.</li>
+        <li>Compare the two sets of labels. Count missed urgent tickets separately from false alarms. For each miss, record the clue that helped the human reviewer spot the urgency.</li>
+        <li>Let the classifier suggest a queue while an agent makes the routing decision. At the next review, compare missed urgent cases and time to first response before deciding whether to expand the pilot.</li>
+      </ol>
+      <p><strong>Take into the review</strong> — One missed case, its consequence for the customer, and the support lead’s decision on the next trial.</p>
+    </section>
+
+    <aside class="no-print" aria-labelledby="further-learning">
+      <h2 id="further-learning">Further learning</h2>
+      <p>For the Foundation concepts behind these practices, read the <a href="/guide/">Agile AI Guide</a>. To work through decisions like these with an instructor, explore the Artificial Intelligence Professional Agilist (AIPA) pathway at LAAU Academy.</p>
+      <p><a href="https://academy.laau.university/aipa">Explore AIPA at LAAU Academy</a></p>
+      <p><a href="/updates/email/">Subscribe by email</a> for new and revised Foundation practices and standards.</p>
+    </aside>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/shared/header.js"></script>
+  <script src="/shared/footer.js"></script>
+</body>
+</html>

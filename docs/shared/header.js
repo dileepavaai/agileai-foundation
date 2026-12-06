@@ -119,7 +119,7 @@ function initializeNavigation() {
     }
   });
 
-  window.matchMedia("(max-width: 960px)").addEventListener("change", event => {
+  window.matchMedia("(max-width: 1152px)").addEventListener("change", event => {
     if (!event.matches) setMenuOpen(false);
   });
 }

@@ -8,6 +8,10 @@
     <priority>1.0</priority>
   </url>
 
+  <url>
+    <loc>https://agileai.foundation/at-work/</loc>
+  </url>
+
   <!-- Governance Index -->
   <url>
     <loc>https://agileai.foundation/governance/</loc>
