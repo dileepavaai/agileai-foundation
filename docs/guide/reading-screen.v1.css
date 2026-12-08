@@ -1,0 +1,35 @@
+.guide-page main, .guide-release .container {
+  overflow-wrap: anywhere;
+}
+
+.diagram-labels summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: .6em;
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
+
+.diagram-labels ul {
+  margin-top: 0;
+  padding-inline-start: 1.5em;
+}
+
+.guide-release .download-block a {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: .6em;
+}
+
+@media (max-width: 40rem) {
+  .guide-release .container {
+    margin-block: 2rem;
+    padding-inline: 1rem;
+  }
+
+  .guide-release ul {
+    margin-inline-start: 0;
+    padding-inline-start: 1.5em;
+  }
+}

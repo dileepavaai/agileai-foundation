@@ -17,6 +17,10 @@
     }
     .publication-meta dt { color: var(--color-text-secondary); }
     .publication-meta dd { margin: 0; }
+    @media screen and (max-width: 30rem) {
+      .publication-meta { grid-template-columns: minmax(0, 1fr); }
+      .publication-meta dd + dt { margin-top: .5rem; }
+    }
     #foundation-updates-invitation { margin-top: 2rem; }
   </style>
   <script defer src="/shared/foundation-usage.v1.js"></script>

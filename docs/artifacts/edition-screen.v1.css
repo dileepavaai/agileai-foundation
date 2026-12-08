@@ -1,0 +1,22 @@
+/* HTML reading view for the printable editions. Loaded on screen only. */
+body {
+  box-sizing: border-box;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+.cover {
+  margin: clamp(1rem, 6vw, 4rem) 0;
+}
+
+.footer {
+  position: static;
+  margin-top: 2rem;
+}
+
+body ul, body ol {
+  padding-inline-start: 1.5em;
+  margin-inline-start: 0;
+}
