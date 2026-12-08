@@ -385,6 +385,18 @@ font-weight:500;
 color:var(--color-text-secondary);
 }
 
+@media(max-width:36rem){
+  body[data-section="specification"] .spec-table td:first-child{
+    width:38%;
+    padding-inline-end:.75rem;
+  }
+
+  body[data-section="specification"] .spec-table td,
+  body[data-section="specification"] .spec-content a{
+    overflow-wrap:anywhere;
+  }
+}
+
 
 /* =========================================================
    SPECIFICATION CONTENT NUMBERING
