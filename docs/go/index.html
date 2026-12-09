@@ -24,7 +24,7 @@
       const campaign = params.get('c');
       const resource = params.has('r') ? params.get('r') : 'work';
       if (params.getAll('c').length !== 1 || params.getAll('r').length > 1 ||
-          !/^[a-z][a-z0-9_-]{0,63}$/.test(campaign || '') || /\d{7}/.test(campaign) ||
+          !/^[a-z][a-z0-9_-]{0,63}$/i.test(campaign || '') || /\d{7}/.test(campaign) ||
           !resources.has(resource)) return;
 
       const destination = new URL(resources.get(resource), 'https://agileai.foundation');
