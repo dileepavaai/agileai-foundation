@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="referrer" content="origin">
+  <title>Open a resource | Agile AI Foundation</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Agile AI Foundation</h1>
+    <p><a id="resource" href="/at-work/">Explore Agile AI at Work</a></p>
+  </main>
+  <script>
+    (() => {
+      const resources = new Map([
+        ['work', '/at-work/'], ['definition', '/definition/'], ['concepts', '/concepts/'],
+        ['publications', '/publications/'], ['adoption', '/adoption/'],
+        ['standards', '/standards/'], ['governance', '/governance/'], ['updates', '/updates/email/']
+      ]);
+      const params = new URLSearchParams(location.search);
+      const campaign = params.get('c');
+      const resource = params.has('r') ? params.get('r') : 'work';
+      if (params.getAll('c').length !== 1 || params.getAll('r').length > 1 ||
+          !/^[a-z][a-z0-9_-]{0,63}$/.test(campaign || '') || /\d{7}/.test(campaign) ||
+          !resources.has(resource)) return;
+
+      const destination = new URL(resources.get(resource), 'https://agileai.foundation');
+      destination.search = new URLSearchParams({
+        utm_source: 'linkedin', utm_medium: 'organic_social', utm_campaign: campaign
+      });
+      const link = document.getElementById('resource');
+      link.href = destination.href;
+      link.textContent = 'Continue to the Foundation resource';
+      location.replace(destination.href);
+    })();
+  </script>
+</body>
+</html>
